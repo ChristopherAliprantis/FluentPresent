@@ -1,2 +1,2 @@
-FluentPresent is a presentation software targeting web, linux, and windows platforms.
+FluentPresent is a presentation software targeting linux, and windows platforms.
 
