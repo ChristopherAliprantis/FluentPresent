@@ -36,7 +36,7 @@ public partial class App : Application
                 .UseConfiguration(configure: configBuilder =>
                     configBuilder
                         .EmbeddedSource<App>()
-                        .Section<AppConfig>()
+                       // .Section<AppConfig>()
                 )
                 // Enable localization (see appsettings.json for supported languages)
                 .UseLocalization()
@@ -44,7 +44,7 @@ public partial class App : Application
                 {
 #if DEBUG
                 // DelegatingHandler will be automatically injected
-                services.AddTransient<DelegatingHandler, DebugHttpHandler>();
+                //services.AddTransient<DelegatingHandler, DebugHttpHandler>();
 #endif
 
                 })
