@@ -8,14 +8,14 @@
     <!-- Display name -->
     <ApplicationTitle>FluentPresent</ApplicationTitle>
     <!-- App Identifier -->
-    <ApplicationId>com.companyname.FluentPresent</ApplicationId>
+    <ApplicationId>com.christopheraliprantis.FluentPresent</ApplicationId>
     <!-- Versions -->
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
     <!-- Package Publisher -->
-    <ApplicationPublisher>alipr_1j0dfgh</ApplicationPublisher>
+    <ApplicationPublisher>Christopher Aliprantis</ApplicationPublisher>
     <!-- Package Description -->
-    <Description>FluentPresent powered by Uno Platform.</Description>
+    <Description>FluentPresent, Presentation Software</Description>
 
     <!--
       UnoFeatures are used to quickly add and manage features enabled for your app.
