@@ -4,7 +4,7 @@
   "display": "standalone",
   "name": "FluentPresent",
   "short_name": "FluentPresent",
-  "start_url": "/index.html",
+  "start_url": "/",
   "theme_color": "#ffffff",
   "scope": "/"
 }
