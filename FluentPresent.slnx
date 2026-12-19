@@ -4,6 +4,7 @@
     <File Path="Directory.Build.props" />
     <File Path="Directory.Build.targets" />
     <File Path="Directory.Packages.props" />
+    <File Path="FluentPresent/ReadMe.md" />
     <File Path="global.json" />
   </Folder>
   <Project Path="FluentPresent/FluentPresent.csproj">
