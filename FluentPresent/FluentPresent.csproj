@@ -33,7 +33,6 @@
       Localization;
       ThemeService;
       Skia;
-      WebGpu;
     </UnoFeatures>
   </PropertyGroup>
 
