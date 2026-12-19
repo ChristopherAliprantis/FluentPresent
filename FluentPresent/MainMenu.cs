@@ -21,6 +21,7 @@ public sealed partial class MainMenu : Page
         c.Children.Add(t);
         this.Loaded += async (sender, e) => await Do();
         this.SizeChanged += async (sender, e) => await Do();
+        this.Content = c;
     }
 
     public async Task Do()
