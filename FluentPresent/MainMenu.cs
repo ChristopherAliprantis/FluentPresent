@@ -27,13 +27,11 @@ public sealed partial class MainMenu : Page
 
     public async Task Do()
     {
-        this.Width = this.ActualWidth;
-        this.Height = this.ActualHeight;
-        c.Width = this.Width;
-        c.Height = this.Height;
-        t.Width = this.Width;
-        t.Height = this.Height * (1.0 / 10.0);
-        t.FontSize = Math.Min(this.Height * 0.72, this.Width / 22.0);
+        c.Width = this.ActualWidth;
+        c.Height = this.ActualHeight;
+        t.Width = this.ActualWidth;
+        t.Height = this.ActualHeight * (1.0 / 10.0);
+        t.FontSize = t.Height * 0.8;
         Canvas.SetLeft(t, 0);
         Canvas.SetTop(t, c.Height * (0.5 / 5.0));
     }
