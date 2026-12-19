@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.UI.Windowing;
 using Uno.Resizetizer;
-
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 namespace FluentPresent;
 
 public partial class App : Application
@@ -36,15 +38,15 @@ public partial class App : Application
                 .UseConfiguration(configure: configBuilder =>
                     configBuilder
                         .EmbeddedSource<App>()
-                       // .Section<AppConfig>()
+                // .Section<AppConfig>()
                 )
                 // Enable localization (see appsettings.json for supported languages)
                 .UseLocalization()
                 .UseHttp((context, services) =>
                 {
 #if DEBUG
-                // DelegatingHandler will be automatically injected
-                //services.AddTransient<DelegatingHandler, DebugHttpHandler>();
+                    // DelegatingHandler will be automatically injected
+                    //services.AddTransient<DelegatingHandler, DebugHttpHandler>();
 #endif
 
                 })
@@ -73,13 +75,16 @@ public partial class App : Application
             // Place the frame in the current Window
             MainWindow.Content = rootFrame;
         }
+        if (MainWindow.AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter presenter)
+        {
+            presenter.SetBorderAndTitleBar(hasBorder: true, hasTitleBar: true);
+        }
 
         if (rootFrame.Content == null)
         {
-            // When the navigation stack isn't restored navigate to the first page,
-            // configuring the new page by passing required information as a navigation
-            // parameter
             rootFrame.Navigate(typeof(MainMenu), args.Arguments);
+            MainWindow.Activate();
+
         }
         // Ensure the current window is active
         MainWindow.Activate();

@@ -25,12 +25,11 @@ public sealed partial class MainMenu : Page
             FontFamily = new FontFamily("ms-appx:///Assets/Fonts/Calibri.ttf#Calibri"),
             TextAlignment = TextAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
+            VerticalAlignment = VerticalAlignment.Bottom
         };
         TT = new()
         {
             HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
             Orientation = Orientation.Horizontal,
             Children =
             {
@@ -60,7 +59,7 @@ public sealed partial class MainMenu : Page
         t.Height = this.ActualHeight * (2.0 / 10.0);
         t.Width = double.NaN;
         t.FontSize = t.Height * 0.29;
-        svgImage.Height = t.Height * (2.0 / 5.0);
+        svgImage.Height = t.Height * (1.45 / 5.0);
         svgImage.Width = svgImage.Height;
         TT.Height = t.Height;
         TT.Width = this.ActualWidth;
