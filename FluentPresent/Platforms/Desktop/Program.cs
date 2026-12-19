@@ -12,7 +12,6 @@ internal class Program
 
         var host = UnoPlatformHostBuilder.Create()
             .App(() => new App())
-            .GraphicsBackend(WebGpuBackend.CreateGraphicsProvider())
             .GraphicsBackend(SkiaBackend.CreateGraphicsProvider())
             .UseX11()
             .UseLinuxFrameBuffer()
