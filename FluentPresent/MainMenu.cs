@@ -13,6 +13,7 @@ public sealed partial class MainMenu : Page
 
         t = new()
         {
+            Foreground = new SolidColorBrush(Color.Black),
             Text = "FluentPresent",
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
