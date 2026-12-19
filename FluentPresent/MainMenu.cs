@@ -15,6 +15,7 @@ public sealed partial class MainMenu : Page
         {
             Foreground = new SolidColorBrush(Color.Black),
             Text = "FluentPresent",
+            FontFamily = new FontFamily("ms-appx:///Assets/Fonts/Calibri.ttf#Calibri"),
             TextAlignment = TextAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
