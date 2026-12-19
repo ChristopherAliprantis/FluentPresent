@@ -1,4 +1,6 @@
 using Svg;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Windows.Foundation;
 
 namespace FluentPresent;
 
@@ -37,7 +39,10 @@ public sealed partial class MainMenu : Page
                 {
                     Width = 100,
                     Height = 100,
-                    Source = new SvgImageSource(new Uri("ms-appx:///Assets/Icons/icon_foreground")),
+                    Source = new SvgImageSource(new Uri("ms-appx:///Assets/icon_foreground")),
+                    Stretch = Stretch.Uniform,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Top,
                 }),
 
             },
@@ -52,12 +57,13 @@ public sealed partial class MainMenu : Page
     {
         c.Width = this.ActualWidth;
         c.Height = this.ActualHeight;
-        t.Width = this.ActualWidth;
+        t.Width = double.NaN;
         t.Height = this.ActualHeight * (1.0 / 10.0);
         t.FontSize = t.Height * 0.8;
-        svgImage.Height = t.Height;
-        svgImage.Width = t.Width;
-        Canvas.SetLeft(TT, 0);
+        svgImage.Height = t.Height * (3.0 / 4.0);
+        svgImage.Width = svgImage.Height;
+        TT.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        Canvas.SetLeft(TT, (c.Width - TT.DesiredSize.Width) / 2);
         Canvas.SetTop(TT, c.Height * (0.5 / 5.0));
     }
 
