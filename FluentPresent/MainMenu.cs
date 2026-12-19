@@ -7,13 +7,14 @@ public sealed partial class MainMenu : Page
     TextBlock t;
     Canvas c;
     Grid co;
+
+    SvgImage svgImage;
     public MainMenu()
     {
         c = new()
         {
 
         };
-        SvgImage svgImage;
         co = new();
         t = new()
         {
@@ -36,12 +37,12 @@ public sealed partial class MainMenu : Page
                 {
                     Width = 100,
                     Height = 100,
-                    Source = new SvgImageSource(new Uri("ms-appx:///Assets/Icons/logo.svg"))
+                    Source = new SvgImageSource(new Uri("ms-appx:///Assets/Icons/logo.svg")),
                 });
 
             },
         };
-        c.Children.Add(t);
+        c.Children.Add(TT);
         this.Loaded += async (sender, e) => await Do();
         this.SizeChanged += async (sender, e) => await Do();
         this.Content = c;
@@ -54,8 +55,10 @@ public sealed partial class MainMenu : Page
         t.Width = this.ActualWidth;
         t.Height = this.ActualHeight * (1.0 / 10.0);
         t.FontSize = t.Height * 0.8;
-        Canvas.SetLeft(t, 0);
-        Canvas.SetTop(t, c.Height * (0.5 / 5.0));
+        svgImage.Height = t.Height;
+        svgImage.Width = t.Width;
+        Canvas.SetLeft(TT, 0);
+        Canvas.SetTop(TT, c.Height * (0.5 / 5.0));
     }
 
 }
