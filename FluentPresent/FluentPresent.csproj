@@ -31,12 +31,19 @@
       Serialization;
       Localization;
       ThemeService;
+      Svg;
       Skia;
     </UnoFeatures>
   </PropertyGroup>
 
     <ItemGroup>
         <Content Include="Assets\Fonts\*.ttf" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Update="Assets\icon_foreground">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
     </ItemGroup>
 
 </Project>

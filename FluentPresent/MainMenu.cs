@@ -1,16 +1,20 @@
+using Svg;
+
 namespace FluentPresent;
 
 public sealed partial class MainMenu : Page
 {
     TextBlock t;
     Canvas c;
+    Grid co;
     public MainMenu()
     {
         c = new()
         {
 
         };
-
+        SvgImage svgImage;
+        co = new();
         t = new()
         {
             Foreground = new SolidColorBrush(Color.Black),
@@ -19,6 +23,23 @@ public sealed partial class MainMenu : Page
             TextAlignment = TextAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
+        };
+        StackPanel TT = new()
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Orientation = Orientation.Horizontal,
+            Children =
+            {
+                t,
+                (svgImage = new SvgImage
+                {
+                    Width = 100,
+                    Height = 100,
+                    Source = new SvgImageSource(new Uri("ms-appx:///Assets/Icons/logo.svg"))
+                });
+
+            },
         };
         c.Children.Add(t);
         this.Loaded += async (sender, e) => await Do();
