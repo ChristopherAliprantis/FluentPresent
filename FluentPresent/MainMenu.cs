@@ -57,13 +57,14 @@ public sealed partial class MainMenu : Page
     {
         c.Width = this.ActualWidth;
         c.Height = this.ActualHeight;
-        t.Width = double.NaN;
+        t.Width = this.ActualHeight * (1.0 / 10.0);
         t.Height = this.ActualHeight * (1.0 / 10.0);
         t.FontSize = t.Height * 0.8;
         svgImage.Height = t.Height * (3.0 / 4.0);
         svgImage.Width = svgImage.Height;
-        TT.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        Canvas.SetLeft(TT, (c.Width - TT.DesiredSize.Width) / 2);
+        TT.Height = t.Height;
+        TT.Width = t.Width + svgImage.Width;
+        Canvas.SetLeft(TT, (c.Width - TT.Width) / 2);
         Canvas.SetTop(TT, c.Height * (0.5 / 5.0));
     }
 
