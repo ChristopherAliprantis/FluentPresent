@@ -7,8 +7,8 @@ public sealed partial class MainMenu : Page
     TextBlock t;
     Canvas c;
     Grid co;
-
-    SvgImage svgImage;
+    StackPanel TT;
+    Image svgImage;
     public MainMenu()
     {
         c = new()
@@ -25,7 +25,7 @@ public sealed partial class MainMenu : Page
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
         };
-        StackPanel TT = new()
+        TT = new()
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
@@ -33,12 +33,12 @@ public sealed partial class MainMenu : Page
             Children =
             {
                 t,
-                (svgImage = new SvgImage
+                (svgImage = new Image
                 {
                     Width = 100,
                     Height = 100,
-                    Source = new SvgImageSource(new Uri("ms-appx:///Assets/Icons/logo.svg")),
-                });
+                    Source = new SvgImageSource(new Uri("ms-appx:///Assets/Icons/icon_foreground")),
+                }),
 
             },
         };
