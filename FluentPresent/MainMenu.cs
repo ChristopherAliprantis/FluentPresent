@@ -31,11 +31,11 @@ public sealed partial class MainMenu : Page
         this.Height = this.ActualHeight;
         c.Width = this.Width;
         c.Height = this.Height;
-        t.Width = this.Width / 7.0;
-        t.Height = this.Height * (1.0 / 5.0);
-        t.FontSize = this.Height * 0.72;
-        Canvas.SetLeft(t, c.Width / 2.0);
-        Canvas.SetTop(t, c.Height * (3.0 / 5.0));
+        t.Width = this.Width;
+        t.Height = this.Height * (1.0 / 10.0);
+        t.FontSize = Math.Min(this.Height * 0.72, this.Width / 22.0);
+        Canvas.SetLeft(t, 0);
+        Canvas.SetTop(t, c.Height * (0.5 / 5.0));
     }
 
 }
