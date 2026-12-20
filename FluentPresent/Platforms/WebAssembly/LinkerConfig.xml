@@ -1,0 +1,6 @@
+<linker>
+  <assembly fullname="FluentPresent" />
+  <assembly fullname="System.Core">
+    <type fullname="System.Linq.Expressions*" />
+  </assembly>
+</linker>
