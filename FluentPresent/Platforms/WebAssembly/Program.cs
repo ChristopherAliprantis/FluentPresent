@@ -1,6 +1,7 @@
+using Uno.UI.Composition.Skia;
 using Uno.UI.Hosting;
 
-namespace da_template;
+namespace FluentPresent;
 
 public class Program
 {
@@ -8,6 +9,7 @@ public class Program
     {
         var host = UnoPlatformHostBuilder.Create()
             .App(() => new App())
+            .GraphicsBackend(SkiaBackend.CreateGraphicsProvider())
             .UseWebAssembly()
             .Build();
 

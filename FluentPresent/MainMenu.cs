@@ -1,4 +1,3 @@
-using Svg;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Foundation;
 
@@ -63,7 +62,7 @@ public sealed partial class MainMenu : Page
         svgImage.Width = svgImage.Height;
         TT.Height = t.Height;
         TT.Width = this.ActualWidth;
-        Canvas.SetLeft(TT, ((c.Width ) / 2.0) - (TT.Width /6.0));
+        Canvas.SetLeft(TT, 0);
         Canvas.SetTop(TT, c.Height * (0.5 / 5.0));
     }
 
