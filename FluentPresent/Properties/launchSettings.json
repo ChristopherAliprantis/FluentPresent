@@ -1,12 +1,12 @@
 {
-  "iisSettings": {
+  /*"iisSettings": {
     "windowsAuthentication": false,
     "anonymousAuthentication": true,
     "iisExpress": {
       "applicationUrl": "http://localhost:8080",
       "sslPort": 0
     }
-  },
+  }, */
   "profiles": {
     // This profile is first in order for dotnet run to pick it up by default
     "FluentPresent (Desktop)": {
@@ -21,7 +21,7 @@
     },
 
 
-    "FluentPresent (WebAssembly)": {
+    /*"FluentPresent (WebAssembly)": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,
@@ -38,6 +38,6 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
-    }
+    } */
   }
 }
