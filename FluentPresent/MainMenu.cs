@@ -23,12 +23,12 @@ public sealed partial class MainMenu : Page
             Text = "FluentPresent",
             FontFamily = new FontFamily("ms-appx:///Assets/Fonts/Calibri.ttf#Calibri"),
             TextAlignment = TextAlignment.Center,
-            HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Bottom
         };
         TT = new()
         {
             HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Top,
             Orientation = Orientation.Horizontal,
             Children =
             {
@@ -39,13 +39,13 @@ public sealed partial class MainMenu : Page
                     Height = 100,
                     Source = new SvgImageSource(new Uri("ms-appx:///Assets/icon_foreground")),
                     Stretch = Stretch.Uniform,
-                    HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Top,
                 }),
 
             },
         };
-        c.Children.Add(TT);
+        co.Children.Add(TT);
+        c.Children.Add(co);
         this.Loaded += async (sender, e) => await Do();
         this.SizeChanged += async (sender, e) => await Do();
         this.Content = c;
@@ -55,15 +55,16 @@ public sealed partial class MainMenu : Page
     {
         c.Width = this.ActualWidth;
         c.Height = this.ActualHeight;
+        co.Width = c.Width;
+        co.Height = c.Height;
         t.Height = this.ActualHeight * (2.0 / 10.0);
-        t.Width = double.NaN;
+        t.Width = Double.NaN;
         t.FontSize = t.Height * 0.29;
         svgImage.Height = t.Height * (1.45 / 5.0);
         svgImage.Width = svgImage.Height;
         TT.Height = t.Height;
-        TT.Width = this.ActualWidth;
-        Canvas.SetLeft(TT, 0);
-        Canvas.SetTop(TT, c.Height * (0.5 / 5.0));
+        TT.Width = Double.NaN;
+        TT.Margin = new Thickness(0, c.Height * (0.7 / 5.0), 0, 0);
     }
 
 }
