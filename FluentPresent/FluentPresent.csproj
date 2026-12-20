@@ -32,21 +32,12 @@
       Localization;
       ThemeService;
       Svg;
+      Skia;
     </UnoFeatures>
-
+    </PropertyGroup>
       
-  </PropertyGroup>
-    <PropertyGroup Condition="$(TargetFramework.Contains('browserwasm'))">
-        <UnoFeatures>$(UnoFeatures);WebGpu</UnoFeatures>
-    </PropertyGroup>
-    <PropertyGroup Condition="$(TargetFramework.Contains('desktop'))">
-        <UnoFeatures>$(UnoFeatures);Skia</UnoFeatures>
-    </PropertyGroup>
     <ItemGroup>
         <Content Include="Assets\Fonts\*.ttf" />
-    </ItemGroup>
-    <ItemGroup>
-      <Content Include="Platforms\WebAssembly\WasmCSS\Calibri.ttf" />
     </ItemGroup>
 
     <ItemGroup>

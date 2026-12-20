@@ -1,4 +1,4 @@
-Fluentpresent is presentation software available for Windows, Web, and Linux.
+Fluentpresent is presentation software available for Windows and Linux.
 
 not done yet
 
