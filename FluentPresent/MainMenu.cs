@@ -52,7 +52,14 @@ public sealed partial class MainMenu : Page
             Content = "Open Project",
             HorizontalContentAlignment = HorizontalAlignment.Center
         };
-
+        y.Click += async (sender, e) => await C();
+        pathbox.KeyUp += async (sender, e) =>
+        {
+            if (e.Key == Windows.System.VirtualKey.Enter)
+            {
+                await C();
+            }
+        };
         pathbox = new()
         {
             HorizontalAlignment = HorizontalAlignment.Center,
@@ -98,6 +105,23 @@ public sealed partial class MainMenu : Page
         TT.Height = t.Height;
         TT.Width = Double.NaN;
         TT.Margin = new Thickness(0, c.Height * (0.7 / 5.0), 0, 0);
+    }
+
+    public async Task C()
+    {
+        string p = pathbox.Text;
+        if (File.Exists(p))
+        {
+            //add later
+        }
+        else
+        {
+            pathbox.Background = new SolidColorBrush(Color.Red);
+            await Task.Delay(2000);
+            pathbox.Text = "";
+            pathbox.Background = new SolidColorBrush(Color.White);
+
+        }
     }
 
 }
