@@ -8,7 +8,9 @@ public sealed partial class MainMenu : Page
     TextBlock t;
     Canvas c;
     Grid co;
+    Button y;
     TextBox pathbox;
+    StackPanel P;
     StackPanel TT;
     Image svgImage;
     public MainMenu()
@@ -45,13 +47,28 @@ public sealed partial class MainMenu : Page
 
             },
         };
+        y = new()
+        {
+            Content = "Open Project",
+            HorizontalContentAlignment = HorizontalAlignment.Center
+        };
+
         pathbox = new()
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
             PlaceholderText = "File path",
         };
-        co.Children.Add(pathbox);
+        P = new()
+        {
+            Width = Double.NaN,
+            Height = Double.NaN,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Orientation = Orientation.Vertical,
+            Children = { pathbox, y },
+        };
+        co.Children.Add(P);
         co.Children.Add(TT);
         c.Children.Add(co);
         this.Loaded += async (sender, e) => await Do();
@@ -71,8 +88,11 @@ public sealed partial class MainMenu : Page
         pathbox.Width = co.Width * 0.3;
         pathbox.FontSize = pathbox.Height * 0.4;
         pathbox.Height = t.Height / 3.4;
-        
+        y.Height = pathbox.Height;
+        y.Width = pathbox.Width;
+        y.FontSize = pathbox.FontSize;
         t.FontSize = t.Height * 0.29;
+        P.Spacing = co.Height / 80.0;
         svgImage.Height = t.Height * (1.45 / 5.0);
         svgImage.Width = svgImage.Height;
         TT.Height = t.Height;
