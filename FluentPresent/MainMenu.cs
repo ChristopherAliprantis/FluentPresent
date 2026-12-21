@@ -53,18 +53,19 @@ public sealed partial class MainMenu : Page
             HorizontalContentAlignment = HorizontalAlignment.Center
         };
         y.Click += async (sender, e) => await C();
+        
+        pathbox = new()
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            PlaceholderText = "File path",
+        };
         pathbox.KeyUp += async (sender, e) =>
         {
             if (e.Key == Windows.System.VirtualKey.Enter)
             {
                 await C();
             }
-        };
-        pathbox = new()
-        {
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            PlaceholderText = "File path",
         };
         P = new()
         {
