@@ -85,7 +85,7 @@ public sealed partial class MainMenu : Page
         t.Height = this.ActualHeight * (2.0 / 10.0);
         t.Width = Double.NaN;
         pathbox.Height = t.Height / 3.0;
-        pathbox.Width = co.Width * 0.3;
+        pathbox.Width = co.Width * 0.5;
         pathbox.FontSize = pathbox.Height * 0.4;
         pathbox.Height = t.Height / 3.4;
         y.Height = pathbox.Height;
