@@ -1,8 +1,19 @@
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
-using ToDo;
+using FluentPresent;
 
 using Path = System.IO.Path;
+
+public class Helpers
+{
+    public static void Add(Grid grid, FrameworkElement which, int row, int col)
+    {
+        grid.Children.Remove(which);
+        grid.Children.Add(which);
+        Grid.SetRow(which, row);
+        Grid.SetColumn(which, col);
+    }
+}
 public sealed partial class Settings : Page
 {
     public static Grid S = new Grid();
@@ -80,14 +91,10 @@ public sealed partial class Settings : Page
         var back = new Button
         {
             Content = arrowpic,
-            Background = new SolidColorBrush(Colors.Transparent),
+            Background = new SolidColorBrush(Color.Transparent),
             BorderThickness = new Thickness(0),
             Padding = new Thickness(0),
-#if WINDOWS || DESKTOP
             HorizontalAlignment = HorizontalAlignment.Left,
-#else
-            HorizontalAlignment = HorizontalAlignment.Center,
-#endif
             VerticalAlignment = VerticalAlignment.Top,
         };
         
@@ -99,23 +106,18 @@ public sealed partial class Settings : Page
             await UpdateTheme(((ComboBoxItem)THEME.Items[THEME.SelectedIndex]).Content.ToString());
             if (App.ThemeMode == "Light")
             {
-                S.Background = new SolidColorBrush(Colors.White);
+                S.Background = new SolidColorBrush(Color.White);
             }
             else if (App.ThemeMode == "Dark")
             {
-                S.Background = new SolidColorBrush(Colors.Black);
+                S.Background = new SolidColorBrush(Color.Black);
             }
         };
         void ResizeButton()
         {
             var bounds = App.MainWindow.Bounds;
             double size = 0;
-#if DESKTOP || WINDOWS
             size = ActualHeight / 27.0;
-#else
-            if (bounds.Width > bounds.Height == false) size = ActualHeight / 23.0;
-            else size = ActualHeight / 7.0;
-#endif
             back.Width = size;
             back.Height = size;
 
@@ -131,12 +133,7 @@ public sealed partial class Settings : Page
             ((TextBlock)theme.Children[0]).Height = ActualHeight / 15.0;
             ((TextBlock)theme.Children[0]).FontSize = ((TextBlock)theme.Children[0]).Height / 2.0;
             theme.Width = ActualWidth;
-#if ANDROID
-            if (bounds.Width > bounds.Height == false) theme.Height = ActualHeight / 15.0;
-            else theme.Height = ActualHeight / 10.0;
-#else
             theme.Height = ActualHeight / 15.0;
-#endif
             THEME.Height = theme.Height;
             if (bounds.Width > bounds.Height == false) THEME.Width = THEME.Height * 2.8;
             else THEME.Width = THEME.Height * 4;
@@ -159,12 +156,8 @@ public sealed partial class Settings : Page
             ((TextBlock)theme.Children[0]).Height = ActualHeight / 15.0;
             ((TextBlock)theme.Children[0]).FontSize = ((TextBlock)theme.Children[0]).Height / 2.0;
             theme.Width = ActualWidth;
-#if ANDROID
-            if (bounds.Width > bounds.Height == false) theme.Height = ActualHeight / 15.0;
-            else theme.Height = ActualHeight / 10.0;
-#else
+
             theme.Height = ActualHeight / 15.0;
-#endif
             THEME.Height = theme.Height;
             if (bounds.Width > bounds.Height == false) THEME.Width = THEME.Height * 2.8;
             else THEME.Width = THEME.Height * 4;
@@ -184,21 +177,21 @@ public sealed partial class Settings : Page
             await UpdateTheme(((ComboBoxItem)THEME.Items[THEME.SelectedIndex]).Content.ToString());
             if (App.ThemeMode == "Light")
             {
-                S.Background = new SolidColorBrush(Colors.White);
+                S.Background = new SolidColorBrush(Color.White);
             }
             else if (App.ThemeMode == "Dark")
             {
-                S.Background = new SolidColorBrush(Colors.Black);
+                S.Background = new SolidColorBrush(Color.Black);
             }
-            App.rootFrame.Navigate(typeof(MainPage));
+            App.rootFrame.Navigate(typeof(MainMenu));
         };
         if (App.ThemeMode == "Light")
         {
-            S.Background = new SolidColorBrush(Colors.White);
+            S.Background = new SolidColorBrush(Color.White);
         }
         else if (App.ThemeMode == "Dark")
         {
-            S.Background = new SolidColorBrush(Colors.Black);
+            S.Background = new SolidColorBrush(Color.Black);
         }
         Helpers.Add(S, back, 0, 0);
         Helpers.Add(S, theme, 1, 1);
@@ -215,11 +208,11 @@ public sealed partial class Settings : Page
             }
             if (App.ThemeMode == "Light")
             {
-                S.Background = new SolidColorBrush(Colors.White);
+                S.Background = new SolidColorBrush(Color.White);
             }
             else if (App.ThemeMode == "Dark")
             {
-                S.Background = new SolidColorBrush(Colors.Black);
+                S.Background = new SolidColorBrush(Color.Black);
             }
         };
         Content = S;
@@ -230,7 +223,7 @@ public sealed partial class Settings : Page
         App.Theme = theme;
         string folderPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "ToDo");
+                "FluentPresent");
 
         Directory.CreateDirectory(folderPath);
 

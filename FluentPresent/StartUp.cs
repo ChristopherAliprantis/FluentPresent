@@ -5,11 +5,11 @@ public sealed partial class Start : Page
 {
     public Start()
     {
-        if (App.LoadThemeMode("System") == "Light")
+        if (App.Theme == "Light")
         {
             this.Background = new SolidColorBrush(Color.White);
         }
-        else if (App.LoadThemeMode("System") == "Dark")
+        else if (App.Theme == "Dark")
         {
             this.Background = new SolidColorBrush(Color.Black);
         }
@@ -29,7 +29,7 @@ public sealed partial class Start : Page
             splash.Height = this.ActualHeight / 2;
             splash.Width = this.ActualWidth / 4;
 
-            await Task.Delay(1500);
+            await Task.Delay(2500);
 
             
             App.rootFrame.Navigate(typeof(MainMenu));

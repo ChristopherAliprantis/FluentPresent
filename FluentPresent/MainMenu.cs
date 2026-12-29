@@ -9,12 +9,14 @@ public sealed partial class MainMenu : Page
     Canvas c;
     Grid co;
     Button y;
+    Button ys;
     TextBox pathbox;
     StackPanel P;
     StackPanel TT;
     Image svgImage;
     public MainMenu()
     {
+
         c = new()
         {
 
@@ -51,13 +53,20 @@ public sealed partial class MainMenu : Page
         {
             await TD();
         };
+
         y = new()
         {
             Content = "Open Project",
             HorizontalContentAlignment = HorizontalAlignment.Center
         };
         y.Click += async (sender, e) => await C();
-        
+        ys = new()
+        {
+            Content = "Settings",
+            HorizontalContentAlignment = HorizontalAlignment.Center
+        };
+        ys.Click += async (sender, e) => App.rootFrame.Navigate(typeof(Settings));
+
         pathbox = new()
         {
             HorizontalAlignment = HorizontalAlignment.Center,
@@ -78,19 +87,22 @@ public sealed partial class MainMenu : Page
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
             Orientation = Orientation.Vertical,
-            Children = { pathbox, y },
+            Children = { pathbox, y, ys },
         };
         co.Children.Add(P);
         co.Children.Add(TT);
         c.Children.Add(co);
+        TD();
         this.Loaded += async (sender, e) => await Do();
         this.SizeChanged += async (sender, e) => await Do();
+
         this.Content = c;
     }
 
     public async Task Do()
     {
         await TD();
+        TT.Spacing = 0;
         c.Width = this.ActualWidth;
         c.Height = this.ActualHeight;
         co.Width = c.Width;
@@ -104,6 +116,9 @@ public sealed partial class MainMenu : Page
         y.Height = pathbox.Height;
         y.Width = pathbox.Width;
         y.FontSize = pathbox.FontSize;
+        ys.Height = pathbox.Height;
+        ys.Width = pathbox.Width;
+        ys.FontSize = pathbox.FontSize;
         t.FontSize = t.Height * 0.29;
         P.Spacing = co.Height / 80.0;
         svgImage.Height = t.Height * (1.45 / 5.0);
@@ -124,10 +139,12 @@ public sealed partial class MainMenu : Page
 
     public async Task TD()
     {
-        string theme = App.LoadThemeMode("System");
+        App.LoadTheme();
+        App.ThemeMode = App.LoadThemeMode(App.Theme);
+        Settings.UpdateTheme(App.Theme);
         Colors Brush;
         Colors OBrush;
-        if (theme == "Dark")
+        if (App.ThemeMode == "Dark")
         {
             Brush = Color.Black;
             OBrush = Color.White;
@@ -138,6 +155,11 @@ public sealed partial class MainMenu : Page
             OBrush = Color.Black;
         }
         t.Foreground = new SolidColorBrush(OBrush);
+        y.Foreground = new SolidColorBrush(OBrush);
+        ys.Foreground = new SolidColorBrush(OBrush);
+        pathbox.Foreground = new SolidColorBrush(OBrush);
+        pathbox.Background = new SolidColorBrush(Brush);
+
     }
 
 }

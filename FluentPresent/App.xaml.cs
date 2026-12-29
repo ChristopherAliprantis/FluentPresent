@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Uno.Resizetizer;
+using Windows.Devices.Bluetooth.Advertisement;
 using Windows.UI.ViewManagement;
 namespace FluentPresent;
 using Path = System.IO.Path;
@@ -71,9 +72,35 @@ public partial class App : Application
         }
         return "";
     }
+    public static string Theme { get; set; } = "";
+    public static string ThemeMode { get; set; } = "";
+    public static async Task<string> LoadTheme()
+    {
+        string folderPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "FluentPresent");
 
-    protected Window? MainWindow { get; private set; }
-    public static Frame rootFrame;
+        Directory.CreateDirectory(folderPath);
+        var contents = "";
+        string filePath = Path.Combine(folderPath, "theme.txt");
+        if (File.Exists(filePath))
+        {
+            contents = await File.ReadAllTextAsync(filePath);
+            if (contents == "Dark" || contents == "Light" || contents == "System")
+            {
+                return contents;
+            }
+        }
+        else
+        {
+            contents = "System";
+            await Settings.UpdateTheme(contents);
+        }
+        return contents;
+    }
+
+    public static Window? MainWindow { get; private set; }
+    public static Frame rootFrame = null;
     protected IHost? Host { get; private set; }
 
     [SuppressMessage("Trimming", "IL2026:Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code", Justification = "Uno.Extensions APIs are used in a way that is safe for trimming in this template context.")]
@@ -124,7 +151,7 @@ public partial class App : Application
         
         // Do not repeat app initialization when the Window already has content,
         // just ensure that the window is active
-        if (MainWindow.Content is object)
+        if (MainWindow.Content is not Frame)
         {
             // Create a Frame to act as the navigation context and navigate to the first page
             rootFrame = new Frame();
@@ -137,13 +164,27 @@ public partial class App : Application
             presenter.SetBorderAndTitleBar(hasBorder: true, hasTitleBar: true);
         }
 
-        if (rootFrame.Content == null)
-        {
             rootFrame.Navigate(typeof(Start), args.Arguments);
-            MainWindow.Activate();
 
-        }
         // Ensure the current window is active
+        Set();
         MainWindow.Activate();
+
+
+    }
+
+    public static async Task Set()
+    {
+        Task<string> themeTask = LoadTheme();
+        string Theme = await themeTask;
+        ThemeMode = LoadThemeMode(App.Theme);
+        if (ThemeMode == "Light")
+        {
+            rootFrame.RequestedTheme = ElementTheme.Light;
+        }
+        else if (ThemeMode == "Dark")
+        {
+            rootFrame.RequestedTheme = ElementTheme.Dark;
+        }
     }
 }
