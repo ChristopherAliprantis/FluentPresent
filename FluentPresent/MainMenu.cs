@@ -139,9 +139,9 @@ public sealed partial class MainMenu : Page
 
     public async Task TD()
     {
-        App.LoadTheme();
+        await App.LoadTheme();
         App.ThemeMode = App.LoadThemeMode(App.Theme);
-        Settings.UpdateTheme(App.Theme);
+        await Settings.UpdateTheme(App.Theme);
         Colors Brush;
         Colors OBrush;
         if (App.ThemeMode == "Dark")
