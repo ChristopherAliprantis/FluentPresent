@@ -115,14 +115,6 @@ public sealed partial class MainMenu : Page
         {
             //add later
         }
-        else
-        {
-            pathbox.Background = new SolidColorBrush(Color.Red);
-            await Task.Delay(2000);
-            pathbox.Text = "";
-            pathbox.Background = new SolidColorBrush(Color.White);
-
-        }
     }
 
 }
