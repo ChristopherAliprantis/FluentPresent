@@ -1,4 +1,4 @@
-<Project Sdk="Uno.Sdk">
+﻿<Project Sdk="Uno.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net11.0-desktop</TargetFrameworks>
 
@@ -44,16 +44,6 @@
       <Content Update="Assets\icon_foreground">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
-    </ItemGroup>
-
-    <ItemGroup>
-      <UnoImage Include="Assets\Splash\splash_screen.svg" Link="Assets\Splash\splash_screen.svg" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <UnoSplashScreen Update="Assets\Splash\splash_screen.svg">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </UnoSplashScreen>
     </ItemGroup>
 
 </Project>

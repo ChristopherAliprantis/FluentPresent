@@ -73,6 +73,7 @@ public partial class App : Application
     }
 
     protected Window? MainWindow { get; private set; }
+    public static Frame rootFrame;
     protected IHost? Host { get; private set; }
 
     [SuppressMessage("Trimming", "IL2026:Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code", Justification = "Uno.Extensions APIs are used in a way that is safe for trimming in this template context.")]
@@ -123,7 +124,7 @@ public partial class App : Application
         
         // Do not repeat app initialization when the Window already has content,
         // just ensure that the window is active
-        if (MainWindow.Content is not Frame rootFrame)
+        if (MainWindow.Content is object)
         {
             // Create a Frame to act as the navigation context and navigate to the first page
             rootFrame = new Frame();
@@ -138,7 +139,7 @@ public partial class App : Application
 
         if (rootFrame.Content == null)
         {
-            rootFrame.Navigate(typeof(MainMenu), args.Arguments);
+            rootFrame.Navigate(typeof(Start), args.Arguments);
             MainWindow.Activate();
 
         }
