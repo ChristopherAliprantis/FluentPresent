@@ -47,6 +47,10 @@ public sealed partial class MainMenu : Page
 
             },
         };
+        App.Themes.ThemeChanged += async (s, e) =>
+        {
+            await TD();
+        };
         y = new()
         {
             Content = "Open Project",
@@ -86,6 +90,7 @@ public sealed partial class MainMenu : Page
 
     public async Task Do()
     {
+        await TD();
         c.Width = this.ActualWidth;
         c.Height = this.ActualHeight;
         co.Width = c.Width;
@@ -115,6 +120,24 @@ public sealed partial class MainMenu : Page
         {
             //add later
         }
+    }
+
+    public async Task TD()
+    {
+        string theme = App.LoadThemeMode("System");
+        Colors Brush;
+        Colors OBrush;
+        if (theme == "Dark")
+        {
+            Brush = Color.Black;
+            OBrush = Color.White;
+        }
+        else
+        {
+            Brush = Color.White;
+            OBrush = Color.Black;
+        }
+        t.Foreground = new SolidColorBrush(OBrush);
     }
 
 }

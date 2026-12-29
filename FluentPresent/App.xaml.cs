@@ -1,9 +1,15 @@
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.UI;
+using Microsoft.UI.Composition.SystemBackdrops;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
-using Uno.Resizetizer;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Uno.Resizetizer;
+using Windows.UI.ViewManagement;
 namespace FluentPresent;
+using Path = System.IO.Path;
 
 public partial class App : Application
 {
@@ -11,9 +17,59 @@ public partial class App : Application
     /// Initializes the singleton application object. This is the first line of authored code
     /// executed, and as such is the logical equivalent of main() or WinMain().
     /// </summary>
+    public sealed class Themess
+    {
+        public static UISettings _uiSettings;
+        private readonly DispatcherQueue _dispatcherQueue;
+
+        public event EventHandler<string> ThemeChanged;
+
+        public Themess()
+        {
+            _uiSettings ??= new UISettings();
+            _dispatcherQueue = DispatcherQueue.GetForCurrentThread();
+            _uiSettings.ColorValuesChanged += OnColorValuesChanged;
+        }
+
+        public string GetCurrentTheme()
+        {
+            var background = _uiSettings.GetColorValue(UIColorType.Background);
+            return (background.R == 0 && background.G == 0 && background.B == 0) ? "Dark" : "Light";
+        }
+
+        private void OnColorValuesChanged(UISettings sender, object args)
+        {
+            _dispatcherQueue?.TryEnqueue(() =>
+            {
+                ThemeChanged?.Invoke(this, GetCurrentTheme());
+            });
+        }
+    }
     public App()
     {
         this.InitializeComponent();
+    }
+    public static Themess Themes = new Themess();
+   
+    public static string LoadThemeMode(string tri)
+    {
+        if (tri == "Dark" || tri == "Light")
+        {
+            return tri;
+        }
+        if (tri == "System")
+        {
+            var themebin = Application.Current.RequestedTheme;
+            if (themebin == ApplicationTheme.Dark)
+            {
+                return "Dark";
+            }
+            else if (themebin == ApplicationTheme.Light)
+            {
+                return "Light";
+            }
+        }
+        return "";
     }
 
     protected Window? MainWindow { get; private set; }
@@ -64,7 +120,7 @@ public partial class App : Application
         MainWindow.SetWindowIcon();
 
         Host = builder.Build();
-
+        
         // Do not repeat app initialization when the Window already has content,
         // just ensure that the window is active
         if (MainWindow.Content is not Frame rootFrame)
