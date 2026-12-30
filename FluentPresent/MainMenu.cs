@@ -92,7 +92,7 @@ public sealed partial class MainMenu : Page
         co.Children.Add(P);
         co.Children.Add(TT);
         c.Children.Add(co);
-        TD();
+
         this.Loaded += async (sender, e) => await Do();
         this.SizeChanged += async (sender, e) => await Do();
 
@@ -139,9 +139,7 @@ public sealed partial class MainMenu : Page
 
     public async Task TD()
     {
-        await App.LoadTheme();
         App.ThemeMode = App.LoadThemeMode(App.Theme);
-        await Settings.UpdateTheme(App.Theme);
         Colors Brush;
         Colors OBrush;
         if (App.ThemeMode == "Dark")
@@ -161,7 +159,8 @@ public sealed partial class MainMenu : Page
         pathbox.Background = new SolidColorBrush(Brush);
         c.Background = new SolidColorBrush(Brush);
         co.Background = new SolidColorBrush(Brush);
+        App.rootFrame.Background = new SolidColorBrush(Brush);
 
     }
 
-}
+    }

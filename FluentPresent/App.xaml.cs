@@ -59,22 +59,15 @@ public partial class App : Application
             ThemeMode = tri;
             return tri;
         }
-        string choice = "";
+
         if (tri == "System")
         {
-            
-            var themebin = Application.Current.RequestedTheme;
-            if (themebin == ApplicationTheme.Dark)
-            {
-                choice = "Dark";
-            }
-            else if (themebin == ApplicationTheme.Light)
-            {
-                choice = "Light";
-            }
+            ThemeMode = Themes.GetCurrentTheme();
+            return ThemeMode;
         }
-        ThemeMode = choice;
-        return choice;
+
+        ThemeMode = "";
+        return ThemeMode;
     }
     public static string Theme { get; set; } = "";
     public static string ThemeMode { get; set; } = "";
@@ -89,9 +82,10 @@ public partial class App : Application
         string filePath = Path.Combine(folderPath, "theme.txt");
         if (File.Exists(filePath))
         {
-            contents = await File.ReadAllTextAsync(filePath);
+            contents = (await File.ReadAllTextAsync(filePath)).Trim();
             if (contents == "Dark" || contents == "Light" || contents == "System")
             {
+                Theme = contents;
                 return contents;
             }
         }
@@ -109,7 +103,7 @@ public partial class App : Application
     protected IHost? Host { get; private set; }
 
     [SuppressMessage("Trimming", "IL2026:Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code", Justification = "Uno.Extensions APIs are used in a way that is safe for trimming in this template context.")]
-    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         // Load WinUI Resources
         Resources.Build(r => r.Merged(
@@ -147,6 +141,9 @@ public partial class App : Application
             );
         MainWindow = builder.Window;
 
+        await LoadTheme();
+        ThemeMode = LoadThemeMode(App.Theme);
+
 #if DEBUG
         MainWindow.UseStudio();
 #endif
@@ -156,7 +153,11 @@ public partial class App : Application
         
         // Do not repeat app initialization when the Window already has content,
         // just ensure that the window is active
-        if (MainWindow.Content is not Frame)
+        if (MainWindow.Content is Frame frame)
+        {
+            rootFrame = frame;
+        }
+        else
         {
             // Create a Frame to act as the navigation context and navigate to the first page
             rootFrame = new Frame();
@@ -164,32 +165,46 @@ public partial class App : Application
             // Place the frame in the current Window
             MainWindow.Content = rootFrame;
         }
+
+        ApplyRootFrameTheme();
+
         if (MainWindow.AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter presenter)
         {
             presenter.SetBorderAndTitleBar(hasBorder: true, hasTitleBar: true);
         }
 
+            ApplyRootFrameTheme();
             rootFrame.Navigate(typeof(Start), args.Arguments);
 
-        // Ensure the current window is active
-        Set();
-        MainWindow.Activate();
+            // Ensure the current window is active
+            MainWindow.Activate();
 
 
     }
 
     public static async Task Set()
     {
-        Task<string> themeTask = LoadTheme();
-        string Theme = await themeTask;
+        await LoadTheme();
         ThemeMode = LoadThemeMode(App.Theme);
+        ApplyRootFrameTheme();
+    }
+
+    public static void ApplyRootFrameTheme()
+    {
+        if (rootFrame is null)
+        {
+            return;
+        }
+
         if (ThemeMode == "Light")
         {
             rootFrame.RequestedTheme = ElementTheme.Light;
+            rootFrame.Background = new SolidColorBrush(Color.White);
         }
         else if (ThemeMode == "Dark")
         {
             rootFrame.RequestedTheme = ElementTheme.Dark;
+            rootFrame.Background = new SolidColorBrush(Color.Black);
         }
     }
 }

@@ -188,10 +188,12 @@ public sealed partial class Settings : Page
         if (App.ThemeMode == "Light")
         {
             S.Background = new SolidColorBrush(Color.White);
+            App.rootFrame.Background = new SolidColorBrush(Color.White);
         }
         else if (App.ThemeMode == "Dark")
         {
             S.Background = new SolidColorBrush(Color.Black);
+            App.rootFrame.Background = new SolidColorBrush(Color.Black);
         }
         Helpers.Add(S, back, 0, 0);
         Helpers.Add(S, theme, 1, 1);
@@ -201,10 +203,12 @@ public sealed partial class Settings : Page
             if (App.ThemeMode == "Light")
             {
                 App.rootFrame.RequestedTheme = ElementTheme.Light;
+                App.rootFrame.Background = new SolidColorBrush(Color.White);
             }
             else if (App.ThemeMode == "Dark")
             {
                 App.rootFrame.RequestedTheme = ElementTheme.Dark;
+                App.rootFrame.Background = new SolidColorBrush(Color.Black);
             }
             if (App.ThemeMode == "Light")
             {
@@ -230,13 +234,22 @@ public sealed partial class Settings : Page
         string filePath = Path.Combine(folderPath, "theme.txt");
         await File.WriteAllTextAsync(filePath, theme);
         App.ThemeMode = App.LoadThemeMode(theme);
+
+        // Only apply theme to UI if rootFrame has been initialized
+        if (App.rootFrame is null)
+        {
+            return;
+        }
+
         if (App.ThemeMode == "Light")
         {
             App.rootFrame.RequestedTheme = ElementTheme.Light;
+            App.rootFrame.Background = new SolidColorBrush(Color.White);
         }
         else if (App.ThemeMode == "Dark")
         {
             App.rootFrame.RequestedTheme = ElementTheme.Dark;
+            App.rootFrame.Background = new SolidColorBrush(Color.Black);
         }
     }
 }
