@@ -56,21 +56,25 @@ public partial class App : Application
     {
         if (tri == "Dark" || tri == "Light")
         {
+            ThemeMode = tri;
             return tri;
         }
+        string choice = "";
         if (tri == "System")
         {
+            
             var themebin = Application.Current.RequestedTheme;
             if (themebin == ApplicationTheme.Dark)
             {
-                return "Dark";
+                choice = "Dark";
             }
             else if (themebin == ApplicationTheme.Light)
             {
-                return "Light";
+                choice = "Light";
             }
         }
-        return "";
+        ThemeMode = choice;
+        return choice;
     }
     public static string Theme { get; set; } = "";
     public static string ThemeMode { get; set; } = "";
@@ -96,6 +100,7 @@ public partial class App : Application
             contents = "System";
             await Settings.UpdateTheme(contents);
         }
+        Theme = contents;
         return contents;
     }
 

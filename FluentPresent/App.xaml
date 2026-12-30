@@ -16,7 +16,7 @@
             <ResourceDictionary.ThemeDictionaries>
                 <!-- 1. DARK THEME OVERRIDES ONLY -->
                 <ResourceDictionary x:Key="Default">
-                    <SolidColorBrush x:Key="GlobalCustomBorderBrush" Color="#FF3A3A3A" />
+                    <SolidColorBrush x:Key="GlobalCustomBorderBrush" Color="#636569" />
 
                     <StaticResource x:Key="ButtonBorderBrush" ResourceKey="GlobalCustomBorderBrush" />
                     <StaticResource x:Key="ToggleButtonBorderBrush" ResourceKey="GlobalCustomBorderBrush" />

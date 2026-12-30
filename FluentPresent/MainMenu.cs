@@ -159,6 +159,8 @@ public sealed partial class MainMenu : Page
         ys.Foreground = new SolidColorBrush(OBrush);
         pathbox.Foreground = new SolidColorBrush(OBrush);
         pathbox.Background = new SolidColorBrush(Brush);
+        c.Background = new SolidColorBrush(Brush);
+        co.Background = new SolidColorBrush(Brush);
 
     }
 
