@@ -10,6 +10,8 @@ public sealed partial class MainMenu : Page
     Grid co;
     Button y;
     Button ys;
+
+    Button xs;
     TextBox pathbox;
     StackPanel P;
     StackPanel TT;
@@ -66,6 +68,64 @@ public sealed partial class MainMenu : Page
             HorizontalContentAlignment = HorizontalAlignment.Center
         };
         ys.Click += async (sender, e) => App.rootFrame.Navigate(typeof(Settings));
+        xs = new()
+        {
+            Content = "Create New Project",
+            HorizontalContentAlignment = HorizontalAlignment.Center
+        };
+        xs.Click += async (sender, e) =>
+        {
+            var inputTextBox = new TextBox
+            {
+                PlaceholderText = "Project Path(ends in .fpf)",
+                AcceptsReturn = false
+            };
+            var inputTextBox2 = new TextBox
+            {
+                PlaceholderText = "Project Name",
+                AcceptsReturn = false
+            };
+            var wrap = new StackPanel
+            {
+                Orientation = Orientation.Vertical,
+                Spacing = this.ActualHeight  / 70.0,
+                Children =
+                {
+                    inputTextBox,
+                    inputTextBox2
+                }
+            };
+
+            var dialog = new ContentDialog
+            {
+                Title = "Create project",
+                Content = wrap,
+                PrimaryButtonText = "Submit",
+                CloseButtonText = "Cancel",
+                DefaultButton = ContentDialogButton.Primary,
+                XamlRoot = this.Content.XamlRoot 
+            };
+            var result = await dialog.ShowAsync();
+
+            if (result == ContentDialogResult.Primary)
+            {
+                string enteredText = inputTextBox.Text;
+            }
+            try
+            {
+                string p = inputTextBox.Text
+                .Replace("\r", "")
+                .Replace("\n", ""); ;
+                string n = inputTextBox2.Text.Replace("\r", "").Replace("\n", "");
+                await File.WriteAllTextAsync(p, $"Name={n};\n");
+                // add later
+
+            }
+            catch
+            {
+
+            }
+        };
 
         pathbox = new()
         {
@@ -87,7 +147,7 @@ public sealed partial class MainMenu : Page
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
             Orientation = Orientation.Vertical,
-            Children = { pathbox, y, ys },
+            Children = { pathbox, y, ys, xs },
         };
         co.Children.Add(P);
         co.Children.Add(TT);
@@ -119,6 +179,9 @@ public sealed partial class MainMenu : Page
         ys.Height = pathbox.Height;
         ys.Width = pathbox.Width;
         ys.FontSize = pathbox.FontSize;
+        xs.Height = pathbox.Height;
+        xs.Width = pathbox.Width;
+        xs.FontSize = pathbox.FontSize;
         t.FontSize = t.Height * 0.29;
         P.Spacing = co.Height / 80.0;
         svgImage.Height = t.Height * (1.45 / 5.0);
